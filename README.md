@@ -32,6 +32,15 @@ R-0B reboots among piles of scrap, with no idea who threw it away or why. To fin
 
 ## How to run
 
+### Download
+
+Get the latest version from [Releases](https://github.com/mievvchuk/R-0B-Unerased/releases/latest):
+
+- **R-0B-Unerased-Setup.exe** installs the game with Start menu and desktop shortcuts.
+- **R-0B-Unerased-windows.zip** is a portable version: unzip it and run `R-0B-Unerased.exe`.
+
+Both need Windows 10 or 11 (64-bit).
+
 ### In Godot
 
 1. Install [Godot 4.7](https://godotengine.org/download) (the standard version, not .NET).
