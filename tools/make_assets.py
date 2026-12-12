@@ -719,6 +719,14 @@ shot = Img(8, 3)
 shot.blit(["..rrrr..", "rrwwwwrr", "..rrrr.."])
 shot.save("shot.png")
 
+# Бластер робота (8x5) і його заряд (6x3) — для боїв із босами
+blaster = Img(8, 5)
+blaster.blit(["..kkkk..", "kkddddkk", "kdlllllk", "kkdkkkkk", ".kk....."])
+blaster.save("blaster.png")
+pshot = Img(6, 3)
+pshot.blit([".eeee.", "eewwee", ".eeee."])
+pshot.save("player_shot.png")
+
 # Рухома платформа 32x8
 mplat = Img(32, 8)
 mplat.rect(0, 0, 32, 6, PAL["k"])
@@ -958,5 +966,9 @@ sfx("buy", [(784, 784, 0.06, "square"), (1046, 1046, 0.06, "square"), (1568, 156
 sfx("dash", [(900, 300, 0.12, "noise")], 0.22)
 sfx("error", [(180, 160, 0.15, "square")], 0.15)
 sfx("secret", [(392, 392, 0.09, "tri"), (523, 523, 0.09, "tri"), (740, 740, 0.09, "tri"), (988, 988, 0.3, "tri")], 0.3)
+
+# Бластер: постріл і влучання заряду в боса
+sfx("shoot", [(1700, 600, 0.08, "square")], 0.08)
+sfx("boss_zap", [(700, 250, 0.05, "square"), (500, 120, 0.08, "noise")], 0.2)
 
 print("Готово: assets/*.png і assets/sfx/*.wav")
