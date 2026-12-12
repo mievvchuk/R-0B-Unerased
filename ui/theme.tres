@@ -1,0 +1,92 @@
+[gd_resource type="Theme" format=3 uid="uid://jq1vcsvbs7ta"]
+
+[ext_resource type="FontFile" uid="uid://r8kxynyuuodg" path="res://ui/pixel_font.fnt" id="1_font"]
+[ext_resource type="Texture2D" uid="uid://ce8pdfnea26fp" path="res://ui/panel.png" id="2_panel"]
+[ext_resource type="Texture2D" uid="uid://cats1ughruhbg" path="res://ui/button_normal.png" id="3_btn_n"]
+[ext_resource type="Texture2D" uid="uid://dtj0182xey4ra" path="res://ui/button_hover.png" id="4_btn_h"]
+[ext_resource type="Texture2D" uid="uid://bkvthnxuiaqas" path="res://ui/button_pressed.png" id="5_btn_p"]
+[ext_resource type="Texture2D" uid="uid://1ghvcer0y8qy" path="res://ui/button_focus.png" id="6_btn_f"]
+[ext_resource type="Texture2D" uid="uid://box366alkuqrl" path="res://ui/button_disabled.png" id="7_btn_d"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_d"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("7_btn_d")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_f"]
+texture = ExtResource("6_btn_f")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_h"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("4_btn_h")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_n"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("3_btn_n")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_p"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("5_btn_p")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+texture = ExtResource("2_panel")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 9
+Button/colors/font_color = Color(0.752941, 0.796078, 0.862745, 1)
+Button/colors/font_disabled_color = Color(0.352941, 0.411765, 0.533333, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.996078, 0.682353, 0.203922, 1)
+Button/styles/disabled = SubResource("StyleBoxTexture_btn_d")
+Button/styles/focus = SubResource("StyleBoxTexture_btn_f")
+Button/styles/hover = SubResource("StyleBoxTexture_btn_h")
+Button/styles/normal = SubResource("StyleBoxTexture_btn_n")
+Button/styles/pressed = SubResource("StyleBoxTexture_btn_p")
+Label/colors/font_color = Color(0.752941, 0.796078, 0.862745, 1)
+Label/colors/font_shadow_color = Color(0.105882, 0.105882, 0.164706, 1)
+Label/constants/line_spacing = 1
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Panel/styles/panel = SubResource("StyleBoxTexture_panel")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")
