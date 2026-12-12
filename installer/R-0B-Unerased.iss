@@ -1,11 +1,13 @@
-﻿; Установник гри «Робот на звалищі» (Inno Setup 6).
-; Спершу зберіть гру: build\RobotJunkyard.exe (див. README, «Збірка exe»).
-; Потім:  "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\RobotJunkyard.iss
-; Результат: build\RobotJunkyard-Setup.exe
+﻿; Установник гри «R-0B: Unerased» (Inno Setup 6).
+; Спершу зберіть гру: build\R-0B-Unerased.exe (див. README, «Збірка exe»).
+; Потім:  "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\R-0B-Unerased.iss
+; Результат: build\R-0B-Unerased-Setup.exe
 
-#define AppName "Робот на звалищі"
-#define AppVersion "1.0"
-#define AppExe "RobotJunkyard.exe"
+#define AppName "R-0B: Unerased"
+#define AppVersion "1.1.0"
+#define AppExe "R-0B-Unerased.exe"
+; Назва для папок і ярликів (без двокрапки — Windows її не дозволяє)
+#define AppDirName "R-0B Unerased"
 
 [Setup]
 ; AppId не змінюйте: за ним Windows упізнає гру при оновленні й видаленні
@@ -13,15 +15,15 @@ AppId={{0721D6EC-7904-4C62-B3E2-F6FFFAEDA08E}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Robot Junkyard
-DefaultDirName={autopf}\{#AppName}
-DefaultGroupName={#AppName}
+AppPublisher=mievvchuk
+DefaultDirName={autopf}\{#AppDirName}
+DefaultGroupName={#AppDirName}
 DisableProgramGroupPage=yes
 ; Можна встановити для себе без прав адміністратора або для всіх користувачів
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=..\build
-OutputBaseFilename=RobotJunkyard-Setup
+OutputBaseFilename=R-0B-Unerased-Setup
 SetupIconFile=..\icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
@@ -46,8 +48,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\build\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppDirName}"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\{#AppDirName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent

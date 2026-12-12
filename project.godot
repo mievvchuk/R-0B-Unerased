@@ -10,7 +10,9 @@ config_version=5
 
 [application]
 
-config/name="Робот на звалищі"
+config/name="R-0B: Unerased"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="R-0B Unerased"
 run/main_scene="res://scenes/cutscene.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.7")

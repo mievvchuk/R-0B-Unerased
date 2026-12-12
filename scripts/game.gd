@@ -489,9 +489,20 @@ func _default_language() -> int:
 	return Texts.LOCALES.find("uk" if OS.get_locale_language() == "uk" else "en")
 
 
+## Гра раніше звалася «Робот на звалищі» і зберігалася в іншій папці.
+## Якщо нового збереження ще немає, а старе є — переносимо його.
+func _migrate_old_save() -> void:
+	if FileAccess.file_exists(save_path):
+		return
+	var old_path := OS.get_data_dir().path_join("Godot/app_userdata/Робот на звалищі").path_join(save_path.get_file())
+	if FileAccess.file_exists(old_path):
+		DirAccess.copy_absolute(old_path, ProjectSettings.globalize_path(save_path))
+
+
 func _load() -> void:
 	# Перший запуск (немає збереження чи мови в ньому) — мова за регіоном; інакше — та, що обрав гравець
 	settings.language = _default_language()
+	_migrate_old_save()
 	var cfg := ConfigFile.new()
 	if cfg.load(save_path) != OK:
 		return
