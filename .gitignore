@@ -1,0 +1,12 @@
+# Godot cache
+.godot/
+
+# Build output (game exe, installer, store pages)
+build/
+
+# Godot export credentials
+export_credentials.cfg
+
+# Python
+__pycache__/
+*.pyc
