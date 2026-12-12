@@ -1,6 +1,16 @@
-# R-0B: Unerased
+<p align="center">
+  <img src="icon.png" width="128" alt="R-0B: Unerased icon">
+</p>
 
-A 2D pixel-art platformer about a little robot that was never supposed to wake up.
+<h1 align="center">R-0B: Unerased</h1>
+
+<p align="center">A 2D pixel-art platformer about a little robot that was never supposed to wake up.</p>
+
+<p align="center">
+  <a href="https://github.com/mievvchuk/R-0B-Unerased/releases/latest"><img src="https://img.shields.io/github/v/release/mievvchuk/R-0B-Unerased?label=download&color=2ce8f5" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-0078D6" alt="Platform: Windows">
+  <img src="https://img.shields.io/badge/languages-EN%20%7C%20UA-feae34" alt="Languages: English and Ukrainian">
+</p>
 
 *Laboratory 13, 3:12 a.m. Tomorrow robot R-0B will be erased. Dr. Lira can't stop it, but she knows a place where no one will look: Junkyard No. 7.*
 
@@ -29,6 +39,20 @@ R-0B reboots among piles of scrap, with no idea who threw it away or why. To fin
 | Pause | `Esc` |
 | Next line in a cutscene | `Enter`, `Space` or click |
 | Skip cutscene | `Esc` |
+
+## Built with
+
+<p>
+  <img src="https://skillicons.dev/icons?i=godot,python,git,github,windows" alt="Godot, Python, Git, GitHub, Windows">
+</p>
+
+| | Used for |
+|---|---|
+| ![Godot](https://img.shields.io/badge/Godot_4.7-478CBF?logo=godotengine&logoColor=white) | Game engine |
+| ![GDScript](https://img.shields.io/badge/GDScript-355570?logo=godotengine&logoColor=white) | All game code |
+| ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) | Tools that generate the pixel art, font, icon and music |
+| ![Inno Setup](https://img.shields.io/badge/Inno_Setup-264de4) | Windows installer |
+| ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white) | Version control and releases |
 
 ## How to run
 
