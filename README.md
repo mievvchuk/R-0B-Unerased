@@ -13,7 +13,7 @@ R-0B reboots among piles of scrap, with no idea who threw it away or why. To fin
 - **Story cutscenes** between levels
 - **Enemies and traps**: bugs, guard drones, acid, lasers, crumbling beams, moving platforms, gates and switches
 - **Lira's workshop**: trade the bolts you collect for modules like Magnet, Armor, Dash and Lucky Bolt
-- **Secrets** hidden in every level, plus the parts of a robot called R-0A
+- **Secret rooms** behind fake walls, hiding the parts of a robot called R-0A
 - **21 achievements**, best times and stars for every level
 - **Three difficulty levels**: Easy, Normal and Hardcore
 - **English and Ukrainian** languages
