@@ -8,7 +8,7 @@ const LANGUAGE_NAMES := ["Українська", "English"]
 
 const T := {
 	# ---------------- меню
-	"MENU_TITLE": ["Робот на звалищі", "Junkyard Robot"],
+	"MENU_TITLE": ["R-0B: Unerased", "R-0B: Unerased"],
 	"MENU_PLAY": ["Грати", "Play"],
 	"MENU_SETTINGS": ["Налаштування", "Settings"],
 	"MENU_QUIT": ["Вийти", "Quit"],
