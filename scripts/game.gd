@@ -9,7 +9,7 @@ const Cutscenes := preload("res://scripts/cutscenes.gd")
 const TROPHY := preload("res://assets/trophy.png")
 
 const SOUNDS := ["jump", "djump", "pickup", "hurt", "stomp", "checkpoint", "chip", "win", "explode", "crumble", "click", "achievement",
-	"boss_hit", "boss_down", "laser", "bomb", "switch", "gate", "buy", "dash", "error", "secret"]
+	"boss_hit", "boss_down", "laser", "bomb", "switch", "gate", "buy", "dash", "error", "secret", "shoot", "boss_zap"]
 
 # Модулі з майстерні Ліри (купуються за гайки). Назви й описи — у texts.gd: MOD_<ID>_NAME / _DESC.
 const MODULES := [
@@ -85,6 +85,7 @@ func _ready() -> void:
 		wallet = stats.bolts   # старе збереження: усі зібрані раніше гайки йдуть у гаманець
 	apply_settings()
 	_add_dash_key()
+	_add_shoot_key()
 	_music = AudioStreamPlayer.new()
 	_music.bus = "Music"
 	add_child(_music)
@@ -224,6 +225,17 @@ func claim_part_module() -> bool:
 
 
 ## Клавіша ривка (Shift або X) — додаємо в коді, щоб не правити project.godot.
+## Постріл з бластера (лише в боях із босами): Z або J.
+func _add_shoot_key() -> void:
+	if InputMap.has_action("shoot"):
+		return
+	InputMap.add_action("shoot")
+	for code in [KEY_Z, KEY_J]:
+		var e := InputEventKey.new()
+		e.physical_keycode = code
+		InputMap.action_add_event("shoot", e)
+
+
 func _add_dash_key() -> void:
 	if InputMap.has_action("dash"):
 		return

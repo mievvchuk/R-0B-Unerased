@@ -4,7 +4,7 @@
 ; Результат: build\R-0B-Unerased-Setup.exe
 
 #define AppName "R-0B: Unerased"
-#define AppVersion "1.1.0"
+#define AppVersion "1.2.0"
 #define AppExe "R-0B-Unerased.exe"
 ; Назва для папок і ярликів (без двокрапки — Windows її не дозволяє)
 #define AppDirName "R-0B Unerased"
