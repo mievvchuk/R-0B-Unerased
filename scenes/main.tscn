@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://cq43qah61p3mt"]
+
+[ext_resource type="Script" uid="uid://cn52rtk3wnrrn" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bf04jx1kyop1h" path="res://scripts/level.gd" id="2_level"]
+[ext_resource type="TileSet" path="res://tiles/tileset.tres" id="3_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="Texture2D" uid="uid://cdwnehi3hcugn" path="res://assets/sky.png" id="5_sky"]
+[ext_resource type="Texture2D" uid="uid://b8mixqmebtul" path="res://assets/junk_far.png" id="6_far"]
+[ext_resource type="Texture2D" uid="uid://cdj7gnfdmlcpj" path="res://assets/junk_near.png" id="7_near"]
+[ext_resource type="Texture2D" uid="uid://d23jcdote8e0n" path="res://assets/heart.png" id="8_heart"]
+[ext_resource type="Texture2D" uid="uid://bg2o1iqqq8sbn" path="res://assets/bolt.png" id="9_bolt"]
+[ext_resource type="Texture2D" uid="uid://wdrwl1yixk2n" path="res://assets/chip.png" id="10_chip"]
+[ext_resource type="Texture2D" uid="uid://brkuetscaccv" path="res://ui/star.png" id="11_star"]
+[ext_resource type="Script" uid="uid://bq187apvod34e" path="res://scripts/pause_menu.gd" id="12_pause"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1"]
+atlas = ExtResource("8_heart")
+region = Rect2(0, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2"]
+atlas = ExtResource("8_heart")
+region = Rect2(0, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3"]
+atlas = ExtResource("8_heart")
+region = Rect2(0, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1"]
+atlas = ExtResource("11_star")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2"]
+atlas = ExtResource("11_star")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3"]
+atlas = ExtResource("11_star")
+region = Rect2(0, 0, 9, 9)
+
+[node name="Main" type="Node2D" unique_id=283883637]
+script = ExtResource("1_main")
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=488388429]
+layer = -10
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=2010154009]
+texture = ExtResource("5_sky")
+centered = false
+
+[node name="FarJunk" type="Parallax2D" parent="." unique_id=2037133509]
+scroll_scale = Vector2(0.15, 0)
+repeat_size = Vector2(320, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="FarJunk" unique_id=2130744259]
+texture = ExtResource("6_far")
+centered = false
+
+[node name="NearJunk" type="Parallax2D" parent="." unique_id=1965918162]
+scroll_scale = Vector2(0.4, 0)
+repeat_size = Vector2(320, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="NearJunk" unique_id=661670354]
+texture = ExtResource("7_near")
+centered = false
+
+[node name="Level" type="TileMapLayer" parent="." unique_id=435185565]
+tile_set = ExtResource("3_tileset")
+script = ExtResource("2_level")
+
+[node name="Entities" type="Node2D" parent="." unique_id=9525200]
+
+[node name="Player" parent="." unique_id=1589477930 instance=ExtResource("4_player")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=419563007]
+
+[node name="Hearts" type="HBoxContainer" parent="HUD" unique_id=1963779035]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 10.0
+theme_override_constants/separation = 2
+
+[node name="H1" type="TextureRect" parent="HUD/Hearts" unique_id=1871902241]
+layout_mode = 2
+texture = SubResource("AtlasTexture_h1")
+stretch_mode = 2
+
+[node name="H2" type="TextureRect" parent="HUD/Hearts" unique_id=630649240]
+layout_mode = 2
+texture = SubResource("AtlasTexture_h2")
+stretch_mode = 2
+
+[node name="H3" type="TextureRect" parent="HUD/Hearts" unique_id=320338764]
+layout_mode = 2
+texture = SubResource("AtlasTexture_h3")
+stretch_mode = 2
+
+[node name="BoltIcon" type="TextureRect" parent="HUD" unique_id=889560977]
+offset_left = 3.0
+offset_top = 12.0
+offset_right = 11.0
+offset_bottom = 20.0
+texture = ExtResource("9_bolt")
+
+[node name="BoltLabel" type="Label" parent="HUD" unique_id=315992628]
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 53.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.996078, 0.682353, 0.203922, 1)
+text = "0/0"
+
+[node name="TimeLabel" type="Label" parent="HUD" unique_id=1454100122]
+auto_translate_mode = 2
+offset_left = 3.0
+offset_top = 21.0
+offset_right = 53.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.752941, 0.796078, 0.862745, 1)
+text = "0:00.0"
+
+[node name="ChipIcon" type="TextureRect" parent="HUD" unique_id=758315290]
+visible = false
+offset_left = 2.0
+offset_top = 31.0
+offset_right = 14.0
+offset_bottom = 43.0
+texture = ExtResource("10_chip")
+
+[node name="MessageBox" type="PanelContainer" parent="HUD" unique_id=1482108538]
+custom_minimum_size = Vector2(268, 0)
+offset_left = 48.0
+offset_top = 3.0
+offset_right = 316.0
+offset_bottom = 3.0
+
+[node name="Label" type="Label" parent="HUD/MessageBox" unique_id=1294821088]
+auto_translate_mode = 2
+layout_mode = 2
+text = "..."
+autowrap_mode = 3
+
+[node name="Overlay" type="ColorRect" parent="HUD" unique_id=676089676]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.0627451, 0.0509804, 0.101961, 0.9)
+
+[node name="Label" type="Label" parent="HUD/Overlay" unique_id=314743469]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 305.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.172549, 0.909804, 0.960784, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Results" type="PanelContainer" parent="HUD" unique_id=818392713]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -58.0
+offset_right = 95.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Results" unique_id=1211692428]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/Results/VBox" unique_id=855115342]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.996078, 0.682353, 0.203922, 1)
+text = "RESULT_TITLE"
+horizontal_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="HUD/Results/VBox" unique_id=1921044474]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="S1" type="TextureRect" parent="HUD/Results/VBox/Stars" unique_id=60927619]
+layout_mode = 2
+texture = SubResource("AtlasTexture_s1")
+stretch_mode = 2
+
+[node name="S2" type="TextureRect" parent="HUD/Results/VBox/Stars" unique_id=1012779231]
+layout_mode = 2
+texture = SubResource("AtlasTexture_s2")
+stretch_mode = 2
+
+[node name="S3" type="TextureRect" parent="HUD/Results/VBox/Stars" unique_id=286711190]
+layout_mode = 2
+texture = SubResource("AtlasTexture_s3")
+stretch_mode = 2
+
+[node name="Goals" type="Label" parent="HUD/Results/VBox" unique_id=248902295]
+auto_translate_mode = 2
+layout_mode = 2
+text = "..."
+
+[node name="Time" type="Label" parent="HUD/Results/VBox" unique_id=790450048]
+auto_translate_mode = 2
+layout_mode = 2
+text = "..."
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="HUD/Results/VBox" unique_id=1935833564]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0.607843, 0.705882, 1)
+text = "..."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/Results/VBox" unique_id=889583021]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Menu" type="Button" parent="HUD/Results/VBox/Buttons" unique_id=1216414500]
+layout_mode = 2
+text = "BTN_MENU"
+
+[node name="Retry" type="Button" parent="HUD/Results/VBox/Buttons" unique_id=898906599]
+layout_mode = 2
+text = "BTN_RETRY"
+
+[node name="Next" type="Button" parent="HUD/Results/VBox/Buttons" unique_id=2114016761]
+layout_mode = 2
+text = "BTN_NEXT"
+
+[node name="Pause" type="PanelContainer" parent="HUD" unique_id=218965844]
+script = ExtResource("12_pause")
