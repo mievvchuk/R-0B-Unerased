@@ -24,6 +24,7 @@ var _messages: Array[String] = []
 var _showing_message := false
 var _shake := 0.0
 var _boss: Node2D
+var _boss_prev_hp := 0
 var _terminal: Area2D
 var _switches: Array = []
 var _boss_bar: PanelContainer
@@ -266,13 +267,20 @@ func _on_switch(sw: Node2D) -> void:
 func _on_boss_activated() -> void:
 	Game.play_music("boss")
 	_say(tr(_boss.title_key))
+	_say(tr("BLASTER_HINT"))
+	player.set_armed(true)
+	_boss_prev_hp = _boss.hp
 	_build_boss_bar()
 
 
 func _on_boss_hit(hp: int, max_hp: int) -> void:
+	_boss_fill.size.x = 96.0 * maxi(hp, 0) / max_hp
+	var big := _boss_prev_hp - hp > 1   # стрибок згори, а не дрібне влучання заряду
+	_boss_prev_hp = hp
+	if not big:
+		return
 	_shake = 0.2
 	_burst(_boss.global_position + Vector2(0, -10), Color("e43b44"), 14)
-	_boss_fill.size.x = 96.0 * hp / max_hp
 
 
 func _on_boss_defeated(pos: Vector2) -> void:
@@ -281,6 +289,7 @@ func _on_boss_defeated(pos: Vector2) -> void:
 	Game.play_music(Game.music_for_level(Game.level))
 	_boss_bar.visible = false
 	_boss = null
+	player.set_armed(false)
 	# Гайки з боса
 	for i in BOSS_BOLTS:
 		var bolt := PICKUP_SCENE.instantiate()

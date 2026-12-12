@@ -6,6 +6,8 @@ extends AnimatableBody2D
 ##   "mech"  — мех: ходить, стріляє лазером і стрибає з ударною хвилею.
 ##             Стрибай на кабіну згори.
 ## Бос вмикається, коли робот заходить на арену (ARENA тайлів ліворуч від B).
+## Здоров'я рахується в очках: кожне «серце» з level.gd = HEART очок.
+## Заряд бластера знімає 1 очко, стрибок згори — ціле серце.
 
 signal boss_hit(hp: int, max_hp: int)
 signal activated
@@ -16,9 +18,10 @@ const BOMB := preload("res://assets/bomb.png")
 const SHOT := preload("res://assets/shot.png")
 const ARENA := 11          # тайлів від B ліворуч, де вмикається бій
 const HALF := 9            # наскільки далеко від B бос може відходити (тайлів)
+const HEART := 8           # очок здоров'я в одному серці боса
 
 var kind := "drone"
-var max_hp := 3
+var max_hp := 3            # у серцях (з level.gd); у _ready множиться на HEART
 var title_key := "BOSS_DRONE"
 var achievement := ""
 
@@ -31,6 +34,7 @@ var _floor_y := 0.0
 var _t := 0.0
 var _anim := 0.0
 var _invuln := 0.0
+var _flash := 0.0          # біле блимання від влучання заряду
 var _timer := 2.0
 var _dir := -1.0
 var _vy := 0.0
@@ -46,6 +50,7 @@ func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 0
 	sync_to_physics = false   # позицію рахуємо самі, крок за кроком
+	max_hp *= HEART
 	hp = max_hp
 	_home = position
 	_floor_y = position.y
@@ -97,9 +102,12 @@ func _physics_process(delta: float) -> void:
 			position.y = _floor_y - 72 + roundf(sin(_t * 2.0) * 2.0)
 			_sprite.frame = int(_anim * 14.0) % 2
 		return
+	_flash -= delta
 	if _invuln > 0.0:
 		_invuln -= delta
 		_sprite.modulate = Color(1, 0.4, 0.4) if int(_invuln * 16.0) % 2 == 0 else Color.WHITE
+	elif _flash > 0.0:
+		_sprite.modulate = Color(2.5, 2.5, 2.5)
 	else:
 		_sprite.modulate = Color.WHITE
 	if kind == "drone":
@@ -202,11 +210,23 @@ func _fire(tex: Texture2D, offset: Vector2, vel: Vector2, grav: float, size: Vec
 
 # ---------------------------------------------------------------- Удари
 
-## Робот стрибнув згори.
+## Влучання заряду бластера: мінус одне очко.
+func shot_hit() -> void:
+	if dead or not active:
+		return
+	hp -= 1
+	_flash = 0.06
+	Game.sfx("boss_zap")
+	boss_hit.emit(hp, max_hp)
+	if hp <= 0:
+		_die()
+
+
+## Робот стрибнув згори: мінус ціле серце.
 func stomp() -> void:
 	if dead or _invuln > 0.0 or not active:
 		return
-	hp -= 1
+	hp -= HEART
 	_invuln = 1.2
 	Game.sfx("boss_hit")
 	boss_hit.emit(hp, max_hp)

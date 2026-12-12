@@ -19,6 +19,11 @@ const JUMP_BUFFER := 0.1              # натискання трохи до п�
 const DASH_SPEED := 270.0
 const DASH_TIME := 0.16
 const DASH_COOLDOWN := 0.45
+const SHOT_COOLDOWN := 0.22           # бластер: пауза між пострілами
+const AIM_LIMIT := deg_to_rad(65.0)   # наскільки круто заряд доводиться на боса
+
+const ShotScript := preload("res://scripts/player_shot.gd")
+const BLASTER_TEX := preload("res://assets/blaster.png")
 
 var max_hp := 3                       # з модулем «Броня» — 4
 var hp := 3
@@ -36,6 +41,9 @@ var _blink_t := 2.0
 var _dash_t := 0.0
 var _dash_cd := 0.0
 var _dash_used := false               # у повітрі ривок можна зробити один раз
+var armed := false                    # бластер Ліри: видається на арені боса
+var _shot_cd := 0.0
+var _blaster: Sprite2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -108,6 +116,7 @@ func _physics_process(delta: float) -> void:
 			_puff()
 
 	_dash(delta)
+	_shoot(delta)
 	move_and_slide()
 	_check_stomp()
 	_animate(delta)
@@ -120,6 +129,57 @@ func _physics_process(delta: float) -> void:
 		sprite.visible = int(_invuln * 20.0) % 2 == 0
 	else:
 		sprite.visible = true
+
+
+## Бластер у руки (на початку бою з босом) або геть (після перемоги).
+func set_armed(value: bool) -> void:
+	armed = value
+	if armed and _blaster == null:
+		_blaster = Sprite2D.new()
+		_blaster.texture = BLASTER_TEX
+		add_child(_blaster)
+	if _blaster:
+		_blaster.visible = armed
+		_place_blaster()
+
+
+func _place_blaster() -> void:
+	var side := -1.0 if sprite.flip_h else 1.0
+	_blaster.position = Vector2(side * 6.0, -7.0)
+	_blaster.flip_h = sprite.flip_h
+
+
+## Постріл: Z або J. Заряд летить уперед, а якщо бос попереду — трохи доводиться на нього.
+func _shoot(delta: float) -> void:
+	_shot_cd -= delta
+	if not armed:
+		return
+	_place_blaster()
+	if not can_control or _shot_cd > 0.0 or not Input.is_action_pressed("shoot"):
+		return
+	_shot_cd = SHOT_COOLDOWN
+	var side := -1.0 if sprite.flip_h else 1.0
+	var muzzle := global_position + Vector2(side * 11.0, -8.0)
+	var aim := Vector2(side, 0.0)
+	var boss := _boss_target()
+	if boss:
+		var to_boss := boss.global_position + Vector2(0, -8) - muzzle
+		# доводимо лише на боса попереду і не крутіше ніж AIM_LIMIT від горизонталі
+		if signf(to_boss.x) == side:
+			aim = aim.rotated(clampf(aim.angle_to(to_boss), -AIM_LIMIT, AIM_LIMIT))
+	var shot: Area2D = ShotScript.new()
+	shot.direction = aim
+	shot.global_position = muzzle
+	get_parent().add_child(shot)
+	_blaster.position.x -= side * 1.0     # віддача
+	Game.sfx("shoot")
+
+
+func _boss_target() -> Node2D:
+	for e in get_tree().get_nodes_in_group("enemy"):
+		if e.has_method("shot_hit") and not e.dead:
+			return e
+	return null
 
 
 ## Ривок (модуль із майстерні): Shift або X — швидкий кидок уперед, навіть у повітрі.

@@ -301,6 +301,7 @@ const T := {
 	"MOD_ARMOR_NAME": ["Броня", "Armor"],
 	"MOD_ARMOR_DESC": ["Четверте серце", "A fourth heart"],
 	"MOD_DASH_NAME": ["Ривок", "Dash"],
+	"BLASTER_HINT": ["Ліра: Тримай бластер! Z або J — стріляти. Стрибок на голову б'є сильніше.", "Lira: Take this blaster! Z or J to shoot. A stomp on the head hits harder."],
 	"MOD_DASH_DESC": ["Shift або X: ривок уперед, навіть у повітрі", "Shift or X: dash forward, even mid-air"],
 	"MOD_LUCKY_NAME": ["Щаслива гайка", "Lucky bolt"],
 	"MOD_LUCKY_DESC": ["Кожна гайка в гаманець — за дві", "Every bolt counts double in the wallet"],

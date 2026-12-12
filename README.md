@@ -19,7 +19,7 @@ R-0B reboots among piles of scrap, with no idea who threw it away or why. To fin
 ## Features
 
 - **18 levels** in three locations: the junkyard, the city and the Core
-- **Boss fights** at the end of each chapter
+- **Boss fights** at the end of each chapter: Lira hands R-0B a blaster, and a stomp on the boss's head still hits hardest
 - **Story cutscenes** between levels
 - **Enemies and traps**: bugs, guard drones, acid, lasers, crumbling beams, moving platforms, gates and switches
 - **Lira's workshop**: trade the bolts you collect for modules like Magnet, Armor, Dash and Lucky Bolt
@@ -35,6 +35,7 @@ R-0B reboots among piles of scrap, with no idea who threw it away or why. To fin
 | Move | `←` `→` or `A` `D` |
 | Jump (press again in the air for a double jump) | `Space`, `W` or `↑` |
 | Dash (after you get the module) | `Shift` or `X` |
+| Shoot (in boss fights) | `Z` or `J` |
 | Restart level | `R` |
 | Pause | `Esc` |
 | Next line in a cutscene | `Enter`, `Space` or click |
